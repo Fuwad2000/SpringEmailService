@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org"
+	  xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+<style>
+	body {
+    background-color: white;
+    
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+header {
+    background-color: white;
+    height: 80px;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    border: 2px solid rgb(128, 64, 64);
+    
+}
+
+h1 {
+    text-align: center;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    color: rgb(128, 64, 64);
+    font-style: italic;
+    font-size: 35px;
+}
+.btn10 {
+    border: 2px solid rgb(128, 64, 64);
+    width: 300px;
+    color: rgb(128, 64, 64);
+    border-radius: 33px;
+    padding: 15px 5px;
+    text-decoration: none;
+    font-size: 20px;
+    background-color: white;
+    font-weight: bolder;
+    margin:60px 0px -20px 40%;
+}
+.btn10:hover {
+    background-color: white;
+    color: #4CAF50;
+    border-color: #4CAF50;
+    transform: translateY(-5px);
+}
+.user-div{display:grid; 
+		  grid-template-columns: auto;
+		  border: 2px solid silver;
+		 padding: 20px 0px 20px 60px;
+		  max-width:300px;
+		  margin:30px 0px 20px 40%;
+		  font-size: 15px;
+		  color:white;
+		  background-color: rgb(128, 64, 64);
+		  
+}
+.btn11{margin-left:40px; height:30px; width: 90px;background-color: white;color: rgb(128, 64, 64);border: 2px solid silver;}
+.btn11:hover {
+    background-color: white;
+    color: #4CAF50;
+    border-color: #4CAF50;
+    transform: translateY(-5px);
+}
+</style>
+</head>
+<body>
+	
+<header>
+	<h1>Welcome to the  Final Exam</h1>
+</header>
+
+<div sec:authorize="isAuthenticated()" class="user-div">
+			
+			<h2>Welcome  <span sec:authentication="name"></span>!!!</h2>
+			<br>
+			<form method="post" th:action="@{/logout}">
+				<input class="btn11" type="submit" value="logout">
+			</form>
+	</div>
+<br>
+<br>
+<a th:href="@{/login}" >
+	<button class="btn10">Login User</button>
+</a>
+<a th:href="@{/home/registrationPage}" >
+	<button class="btn10">Register User</button>
+</a>
+<br>
+<br>
+<a th:href="@{/home/addPage}" >
+	<button class="btn10">Add  Page</button>
+</a>
+<br>
+<a th:href="@{/home/emailPage}" >
+	<button class="btn10">Email User</button>
+</a>
+<br>
+<a th:href="@{/home/viewPage}">
+	<button class="btn10">View  Page</button>
+</a>
+<br>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+<style>
+	body {
+            background-image:-moz-linear-gradient(to right,tomato,white); 
+        }
+*{margin:0;padding: 0;box-sizing: border-box;}
+header{background-color: white; 
+		height:80px; padding:20px; 
+		display:flex; 
+		justify-content: center;
+		border-radius: 33px;
+		border:2px solid rgb(128, 64, 64);
+		}
+h1{text-align: center;
+	font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+	color: rgb(128, 64, 64);
+	font-style: italic;
+	font-size: 35px;}
+	
+	
+	table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 60px;
+            background: white;
+        }
+
+th, td {
+            padding: 10px;
+            text-align: center;
+            border:2px solid silver;
+        }
+
+ th    {
+            background-color: rgb(128, 64, 64);
+            color: white;
+        }
+
+ tr:nth-child(even) {
+            background-color: #f2f2f2; 
+        }
+        
+     .btn10{
+		 border:2px solid rgb(128, 64, 64);
+		  width: 300px;
+		  border-radius: 30px;
+		  color: rgb(128, 64, 64);
+		  padding: 15px 5px;
+		  text-decoration: none;
+		  font-size: 20px;
+		  background-color:   white;
+		  font-weight: bolder;  
+		  margin-left:40%;
+		  margin-top:10%;
+	}
+	.btn10:hover{  background-color:white;color:   #4CAF50; border-color:  #4CAF50;  }
+
+</style>
+</head>
+<body>
+
+<header>
+	<h1>View Page</h1>
+</header>
+
+<table>
+	<th>ID</th>
+	<th>Police Name</th>
+	<th>Salary</th>
+	<th>Years Of Experience</th>
+	<th  sec:authorize="hasRole('ROLE_BOSS')">Delete</th>
+	<tr th:each="x: ${police}">
+		<td th:text="${x.id}"></td>
+		<td th:text="${x.name}"></td>
+		<td th:text="${x.salary}" th:value="${#numbers.formatDecimal(x.salary,1,3)}"></td>
+		<td th:text="${x.yearsExperience}"></td>
+		<td  sec:authorize="hasRole('ROLE_BOSS')">
+			<a th:href="@{/delete/{id}(id=${x.id})}">
+				<button>Delete</button>
+			</a>
+		</td>
+	</tr>
+</table>
+<a th:href="@{/}">
+	<button class="btn10">Return Home</button>
+</a>
+</body>
+</html>
